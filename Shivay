@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Instant Portfolio Maker</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  padding: 20px;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+input, textarea, button {
+  width: 100%;
+  margin: 8px 0;
+  padding: 10px;
+}
+
+button {
+  background: #4caf50;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.portfolio {
+  margin-top: 30px;
+  padding: 20px;
+  border-top: 2px solid #ddd;
+}
+
+h1, h2 {
+  text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>🚀 Portfolio Maker</h1>
+  <p style="text-align:center;">Create your portfolio in minutes</p>
+
+  <input id="name" placeholder="Your Name">
+  <input id="title" placeholder="Your Role (e.g. Web Developer)">
+  <textarea id="about" placeholder="About You"></textarea>
+  <input id="skills" placeholder="Skills (comma separated)">
+  <input id="email" placeholder="Email">
+  <input id="phone" placeholder="Phone">
+
+  <button onclick="generatePortfolio()">Create Portfolio</button>
+
+  <div class="portfolio" id="portfolio"></div>
+</div>
+
+<script>
+function generatePortfolio() {
+  let name = document.getElementById("name").value;
+  let title = document.getElementById("title").value;
+  let about = document.getElementById("about").value;
+  let skills = document.getElementById("skills").value;
+  let email = document.getElementById("email").value;
+  let phone = document.getElementById("phone").value;
+
+  document.getElementById("portfolio").innerHTML = `
+    <h2>${name}</h2>
+    <h3>${title}</h3>
+    <p>${about}</p>
+
+    <h4>Skills</h4>
+    <p>${skills}</p>
+
+    <h4>Contact</h4>
+    <p>Email: ${email}</p>
+    <p>Phone: ${phone}</p>
+  `;
+}
+</script>
+
+</body>
+</html>
